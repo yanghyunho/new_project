@@ -31,7 +31,7 @@ const command = payload?.tool_input?.command ?? "";
 // 2) Bash 의 `git commit` 명령에만 반응한다.
 const isCommit =
   toolName === "Bash" &&
-  /(?:^|[\s;&|(])git\s+(?:-c\s+\S+\s+)*commit(?:\s|$)/.test(command);
+  /(?:^|[\s;&|(])git\s+(?:-c\s+\S+\s+)*commit(?=$|[\s;&|)])/.test(command);
 if (!isCommit) process.exit(0);
 
 // git 의 --no-verify 처럼 의도적 우회는 허용한다.

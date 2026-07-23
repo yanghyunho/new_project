@@ -240,7 +240,14 @@ const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 function load() {
   try {
     const saved = JSON.parse(localStorage.getItem("lunch_items"));
-    if (Array.isArray(saved) && saved.length) return saved;
+    if (Array.isArray(saved)) {
+      // localStorage 변조 대비: 문자열만, 앞뒤 공백 제거 후 12자로 제한
+      const clean = saved
+        .filter((x) => typeof x === "string")
+        .map((s) => s.trim().slice(0, 12))
+        .filter(Boolean);
+      if (clean.length) return clean;
+    }
   } catch (e) {}
   return [...DEFAULTS];
 }
@@ -432,7 +439,10 @@ function spin() {
       spinning = false;
       spinBtn.disabled = false;
       lastWinnerName = items[winner];
-      resultEl.innerHTML = `${items[winner]} <span>당첨! 🎉</span>`;
+      resultEl.textContent = items[winner] + " ";
+      const tag = document.createElement("span");
+      tag.textContent = "당첨! 🎉";
+      resultEl.appendChild(tag);
       resultEl.classList.remove("pop");
       void resultEl.offsetWidth; // reflow → 애니메이션 재시작
       resultEl.classList.add("pop");
@@ -454,11 +464,15 @@ function renderChips() {
   items.forEach((name, i) => {
     const chip = document.createElement("span");
     chip.className = "chip";
-    chip.innerHTML = `${name} <button title="삭제">✕</button>`;
-    chip.querySelector("button").onclick = () => {
+    chip.appendChild(document.createTextNode(name + " "));
+    const del = document.createElement("button");
+    del.title = "삭제";
+    del.textContent = "✕";
+    del.onclick = () => {
       items.splice(i, 1);
       save(); renderChips(); draw();
     };
+    chip.appendChild(del);
     chipsEl.appendChild(chip);
   });
 }
