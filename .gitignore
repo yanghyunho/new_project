@@ -1,0 +1,16 @@
+# 빌드 산출물 (build.mjs 가 생성)
+dist/
+
+# 백업/임시 파일
+*.bak
+
+# 개인용 로컬 설정 (팀 공유 대상 아님)
+.claude/settings.local.json
+
+# Node (의존성 추가 시 대비)
+node_modules/
+npm-debug.log*
+
+# OS / 에디터
+.DS_Store
+Thumbs.db

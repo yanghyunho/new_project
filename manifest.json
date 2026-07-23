@@ -1,0 +1,20 @@
+{
+  "name": "점심 메뉴 룰렛",
+  "short_name": "점심룰렛",
+  "description": "오늘 점심 뭐 먹지? 돌림판으로 즉석에서 결정!",
+  "lang": "ko",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fcb69f",
+  "theme_color": "#ff5e62",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any",
+      "purpose": "any maskable"
+    }
+  ]
+}

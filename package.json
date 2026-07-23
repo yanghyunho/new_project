@@ -1,0 +1,13 @@
+{
+  "name": "lunch-roulette",
+  "version": "1.0.0",
+  "description": "점심 메뉴 룰렛 — 돌림판으로 오늘 점심 메뉴를 정해주는 단일 파일 웹앱",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "lint": "node scripts/lint.mjs",
+    "build": "node scripts/build.mjs",
+    "test": "node scripts/test.mjs",
+    "check": "npm run lint && npm run build && npm test"
+  }
+}
